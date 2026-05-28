@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AP Computer Science Principles Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['Space Grotesk', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#000000',
+                            darkestGray: '#0a0a0a',
+                            darkGray: '#121212',
+                            mediumGray: '#262626',
+                            lightGray: '#a3a3a3',
+                            accentWhite: '#ffffff',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 9999px;
+            border: 2px solid #000000;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ffffff;
+        }
+        .glow-white {
+            box-shadow: 0 0 25px -5px rgba(255, 255, 255, 0.2);
+        }
+        .glow-soft {
+            box-shadow: 0 0 15px -5px rgba(255, 255, 255, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #ffffff, #a3a3a3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="selection:bg-white selection:text-black">
+
+    <!-- Header Navigation -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-white p-[1px]">
+                    <div class="w-full h-full bg-black rounded-[10px] flex items-center justify-center font-bold text-lg text-white font-mono">
+                        AP
+                    </div>
+                </div>
+                <div>
+                    <h1 class="text-white font-bold leading-none tracking-tight">Student Portfolio</h1>
+                    <span class="text-xs text-brand-lightGray font-mono">AP Computer Science Principles</span>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#welcome" class="text-sm font-medium hover:text-white transition-colors duration-200">Home</a>
+                <a href="#apps" class="text-sm font-medium hover:text-white transition-colors duration-200">The Apps</a>
+                <a href="#writeups" class="text-sm font-medium hover:text-white transition-colors duration-200">CSP Artifacts</a>
+                <a href="#feedback" class="text-sm font-medium hover:text-white transition-colors duration-200">Project Log</a>
+            </nav>
+
+            <div>
+                <a href="#apps" class="px-5 py-2.5 rounded-xl bg-white text-black text-sm font-semibold hover:bg-neutral-200 transition duration-300 shadow-lg shadow-white/5">
+                    Try My Apps
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero / Welcome Section -->
+    <section id="welcome" class="pt-32 pb-20 px-6 relative overflow-hidden">
+        <!-- Abstract background glows -->
+        <div class="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-white/5 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-1/4 w-[400px] h-[400px] bg-white/5 rounded-full blur-[150px] pointer-events-none"></div>
+        
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <span class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-white uppercase tracking-wider inline-block mb-6">
+                <i class="fa-solid fa-code-branch mr-1.5"></i> Final Project Showcase
+            </span>
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+                Empowering Ideas <br>
+                Through <span class="gradient-text">Assisted Code</span>
+            </h1>
+            <p class="text-neutral-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+                Welcome to my AP CSP digital playground. Explore my three final projects developed this semester. Use the interactive mockup below to switch between and play each app natively!
+            </p>
+
+            <!-- Quick Stats Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-center hover:border-white/30 transition duration-300">
+                    <p class="text-2xl font-bold text-white font-mono">03</p>
+                    <p class="text-xs text-neutral-400 mt-1 uppercase">Working Apps</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-center hover:border-white/30 transition duration-300">
+                    <p class="text-2xl font-bold text-white font-mono">100%</p>
+                    <p class="text-xs text-neutral-400 mt-1 uppercase">AP Compliant</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-center hover:border-white/30 transition duration-300">
+                    <p class="text-2xl font-bold text-white font-mono">JavaScript</p>
+                    <p class="text-xs text-neutral-400 mt-1 uppercase">App Lab Engine</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-center hover:border-white/30 transition duration-300">
+                    <p class="text-2xl font-bold text-white font-mono">A+</p>
+                    <p class="text-xs text-neutral-400 mt-1 uppercase">Target Grade</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main App Exhibition Workspace -->
+    <section id="apps" class="py-20 px-6 bg-neutral-950 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4">The Interactive Arcade</h2>
+                <p class="text-neutral-400 max-w-xl mx-auto text-sm md:text-base">
+                    Select an application from the tabs below to instantly load its live preview within the virtual smartphone interface.
+                </p>
+            </div>
+
+            <!-- Mobile Selector Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Sidebar Control Panel -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="text-xs font-mono text-white uppercase tracking-wider mb-2 px-1">Select an Application</div>
+                    
+                    <!-- App 1 Selector -->
+                    <button id="btn-sorting" onclick="switchApp('sorting')" class="w-full text-left p-6 rounded-2xl border transition-all duration-300 bg-white/5 border-white/10 hover:bg-white/10 relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full blur-xl group-hover:bg-white/10 transition-all duration-300"></div>
+                        <div class="flex items-start gap-4">
+                            <div class="p-3 bg-white/10 text-white rounded-xl text-xl">
+                                <i class="fa-solid fa-hat-wizard"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white text-lg">Harry Potter Sorting Hat</h3>
+                                <p class="text-xs text-neutral-400 font-mono mt-1">Sorting Quiz Algorithm</p>
+                                <p class="text-sm text-neutral-400 mt-2">Find your Hogwarts house based on targeted personality and value assessments built with dynamic conditional logic.</p>
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- App 2 Selector -->
+                    <button id="btn-movie" onclick="switchApp('movie')" class="w-full text-left p-6 rounded-2xl border transition-all duration-300 bg-white/5 border-white/10 hover:bg-white/10 relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full blur-xl group-hover:bg-white/10 transition-all duration-300"></div>
+                        <div class="flex items-start gap-4">
+                            <div class="p-3 bg-white/10 text-white rounded-xl text-xl">
+                                <i class="fa-solid fa-film"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white text-lg">Movie Decision Maker</h3>
+                                <p class="text-xs text-neutral-400 font-mono mt-1">Multi-Filter Selection Engine</p>
+                                <p class="text-sm text-neutral-400 mt-2">Undecided what to watch? Input your mood, genre interest, and runtime limits to receive calculated film suggestions.</p>
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- App 3 Selector -->
+                    <button id="btn-perspective" onclick="switchApp('perspective')" class="w-full text-left p-6 rounded-2xl border transition-all duration-300 bg-white/5 border-white/10 hover:bg-white/10 relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full blur-xl group-hover:bg-white/10 transition-all duration-300"></div>
+                        <div class="flex items-start gap-4">
+                            <div class="p-3 bg-white/10 text-white rounded-xl text-xl">
+                                <i class="fa-solid fa-compass-drafting"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white text-lg">Perspective Drawing Guide</h3>
+                                <p class="text-xs text-neutral-400 font-mono mt-1">Interactive Instructional Tool</p>
+                                <p class="text-sm text-neutral-400 mt-2">A beautiful interactive handbook that teaches the complex mechanics of 1-point and 2-point perspective grids step-by-step.</p>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Live Smartphone Mockup -->
+                <div class="lg:col-span-7 flex flex-col items-center">
+                    
+                    <!-- Dynamic Phone Frame -->
+                    <div id="phone-container" class="relative bg-black p-4 rounded-[42px] border-4 border-neutral-800 shadow-2xl w-full max-w-[430px] transition-all duration-500 hover:border-neutral-700 glow-white">
+                        
+                        <!-- Speaker / Camera Notch -->
+                        <div class="absolute top-6 left-1/2 -translate-x-1/2 w-32 h-6 bg-neutral-900 rounded-full flex items-center justify-center z-20">
+                            <div class="w-12 h-1 bg-neutral-700 rounded-full mr-2"></div>
+                            <div class="w-2.5 h-2.5 bg-neutral-800 rounded-full"></div>
+                        </div>
+
+                        <!-- Screen Area wrapper preserving App Lab Aspect ratio (392px x 620px) -->
+                        <div class="relative bg-neutral-900 rounded-[30px] overflow-hidden w-full aspect-[392/620] mt-4 flex items-center justify-center">
+                            
+                            <!-- Loader Overlay -->
+                            <div id="iframe-loader" class="absolute inset-0 bg-black flex flex-col items-center justify-center z-10 transition-opacity duration-300">
+                                <div class="w-12 h-12 border-4 border-white border-t-transparent rounded-full animate-spin mb-4"></div>
+                                <span class="text-sm font-mono text-neutral-400">Loading App Simulator...</span>
+                            </div>
+
+                            <!-- Sorting Hat App Frame -->
+                            <iframe id="iframe-sorting" class="w-full h-full border-0 absolute inset-0 hidden" src="" data-src="https://studio.code.org/projects/applab/3341d330-2f26-4b23-8d69-cc625dfc38ea/embed"></iframe>
+                            
+                            <!-- Movie App Frame -->
+                            <iframe id="iframe-movie" class="w-full h-full border-0 absolute inset-0 hidden" src="" data-src="https://studio.code.org/projects/applab/165a8ef8-61b7-4c9b-aef3-74c882cfa883/embed"></iframe>
+                            
+                            <!-- Perspective App Frame -->
+                            <iframe id="iframe-perspective" class="w-full h-full border-0 absolute inset-0 hidden" src="" data-src="https://studio.code.org/projects/applab/1fe6fa7f-502a-4e85-b666-d8c9c3ef7194/embed"></iframe>
+
+                        </div>
+
+                        <!-- Decorative Bottom Bar Indicator -->
+                        <div class="w-full flex justify-center py-2">
+                            <div class="w-28 h-1 bg-neutral-800 rounded-full mt-2"></div>
+                        </div>
+                    </div>
+
+                    <!-- Direct Action Buttons -->
+                    <div class="flex gap-4 mt-6">
+                        <a id="btn-external" href="#" target="_blank" class="px-4 py-2 bg-white/5 border border-white/10 hover:bg-white/10 rounded-xl text-xs font-mono text-neutral-300 transition duration-300">
+                            <i class="fa-solid fa-up-right-from-square mr-1.5 text-white"></i> Open Code.org Studio
+                        </a>
+                        <button onclick="reloadActiveIframe()" class="px-4 py-2 bg-white/5 border border-white/10 hover:bg-white/10 rounded-xl text-xs font-mono text-neutral-300 transition duration-300">
+                            <i class="fa-solid fa-rotate-right mr-1.5 text-white"></i> Reset Sandbox
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AP CSP Artifacts & Code Walkthroughs -->
+    <section id="writeups" class="py-20 px-6 max-w-7xl mx-auto">
+        <div class="mb-12">
+            <span class="text-xs font-mono text-neutral-400 uppercase tracking-widest">AP Requirements Documentation</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-1">Create Task Write-Ups</h2>
+            <p class="text-neutral-400 mt-2 text-sm md:text-base max-w-3xl">
+                The AP CSP Exam requires student artifacts representing specific computing concepts. Here is a comprehensive technical breakdown of the programming strategies and abstractions developed inside my apps.
+            </p>
+        </div>
+
+        <!-- Custom Horizontal Tabs for Write-ups -->
+        <div class="flex border-b border-white/10 mb-8 overflow-x-auto whitespace-nowrap">
+            <button onclick="showWriteup('sorting')" id="tab-writeup-sorting" class="px-6 py-3 border-b-2 font-semibold text-sm transition duration-300 text-white border-white">
+                Sorting Hat Quiz
+            </button>
+            <button onclick="showWriteup('movie')" id="tab-writeup-movie" class="px-6 py-3 border-b-2 font-semibold text-sm transition duration-300 text-neutral-400 border-transparent hover:text-white">
+                Movie Selector
+            </button>
+            <button onclick="showWriteup('perspective')" id="tab-writeup-perspective" class="px-6 py-3 border-b-2 font-semibold text-sm transition duration-300 text-neutral-400 border-transparent hover:text-white">
+                Perspective Manual
+            </button>
+        </div>
+
+        <!-- Write-up Panels -->
+        <!-- Panel 1: Sorting Hat -->
+        <div id="writeup-sorting" class="bg-white/5 rounded-3xl border border-white/10 p-6 md:p-10 space-y-8 animate-fade-in">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-white mb-4"><i class="fa-solid fa-bullseye text-neutral-300 mr-2"></i>Program Purpose & Function</h3>
+                    <p class="text-neutral-300 leading-relaxed text-sm md:text-base">
+                        <strong>Purpose:</strong> The purpose of this program is to match users with their specific Hogwarts house (Gryffindor, Ravenclaw, Hufflepuff, or Slytherin) through an accessible, highly-visual psychological survey. It provides immediate, custom results to encourage self-reflection on values and personality traits.
+                    </p>
+                    <p class="text-neutral-300 leading-relaxed text-sm md:text-base mt-4">
+                        <strong>Function:</strong> The user answers a series of multiple-choice questions. As they tap selections, the application updates individual numeric counters representing each Hogwarts house. Once complete, the program evaluates the state variables and returns the custom results screen corresponding to the house with the highest score.
+                    </p>
+                </div>
+                <div class="bg-neutral-900 rounded-2xl p-6 border border-white/5">
+                    <h3 class="text-xl font-bold text-white mb-3 font-mono">⚡ Key AP CSP Concepts Used</h3>
+                    <ul class="space-y-3 text-sm text-neutral-300">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-neutral-400 mt-1"></i>
+                            <span><strong>Conditional Logic:</strong> Utilizes nested <code>if-else</code> structures to compare dynamic high-score metrics.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-neutral-400 mt-1"></i>
+                            <span><strong>State Variables:</strong> Tracks house score tallies inside globally declared container integer variables.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-neutral-400 mt-1"></i>
+                            <span><strong>UI Event Listeners:</strong> Implements asynchronous click triggers that adjust scores and transition active displays dynamically.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8">
+                <h3 class="text-2xl font-bold text-white mb-6"><i class="fa-solid fa-diagram-project text-white mr-2"></i>Algorithm Development</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-5 bg-neutral-900 rounded-xl border border-white/5">
+                        <div class="text-white font-mono font-bold text-lg mb-2">01 / Sequence</div>
+                        <p class="text-xs text-neutral-400">The application sequentially declares global variables, instantiates visual screens, and binds target listeners on startup in order.</p>
+                    </div>
+                    <div class="p-5 bg-neutral-900 rounded-xl border border-white/5">
+                        <div class="text-white font-mono font-bold text-lg mb-2">02 / Selection</div>
+                        <p class="text-xs text-neutral-400">If-else statements are run continuously upon screen clicks. They confirm whether the user's choices favor Courage, Wisdom, Kindness, or Ambition.</p>
+                    </div>
+                    <div class="p-5 bg-neutral-900 rounded-xl border border-white/5">
+                        <div class="text-white font-mono font-bold text-lg mb-2">03 / Iteration</div>
+                        <p class="text-xs text-neutral-400">A looping function is evaluated at the end to quickly read the state array and determine which index stores the highest numerical score.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel 2: Movie Decision Maker -->
+        <div id="writeup-movie" class="bg-white/5 rounded-3xl border border-white/10 p-6 md:p-10 space-y-8 hidden animate-fade-in">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-white mb-4"><i class="fa-solid fa-bullseye text-neutral-300 mr-2"></i>Program Purpose & Function</h3>
+                    <p class="text-neutral-300 leading-relaxed text-sm md:text-base">
+                        <strong>Purpose:</strong> Finding a movie to watch with multiple criteria can cause analysis paralysis. The purpose of this decision app is to filter catalog lists down to a single personalized recommendation using criteria inputted by the user.
+                    </p>
+                    <p class="text-neutral-300 leading-relaxed text-sm md:text-base mt-4">
+                        <strong>Function:</strong> The user selects a rating boundary, favorite genre, and maximum allowable movie length. By calling a sorting and filtering function, the app parses an internal data structure (array of objects), isolates matches, and outputs a recommended film title complete with description and poster artwork.
+                    </p>
+                </div>
+                <div class="bg-neutral-900 rounded-2xl p-6 border border-white/5">
+                    <h3 class="text-xl font-bold text-white mb-3 font-mono">⚡ Data Abstraction & Complexity</h3>
+                    <ul class="space-y-3 text-sm text-neutral-300">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-neutral-400 mt-1"></i>
+                            <span><strong>The Array Structure:</strong> Stores film data inside structured parallel lists (titles, genres, ratings, lengths).</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-neutral-400 mt-1"></i>
+                            <span><strong>Complexity Reduction:</strong> By leveraging array abstraction, the program runs complex lookups using a single loop, replacing hundreds of lines of static hard-coded conditionals.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel 3: Perspective Manual -->
+        <div id="writeup-perspective" class="bg-white/5 rounded-3xl border border-white/10 p-6 md:p-10 space-y-8 hidden animate-fade-in">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-white mb-4"><i class="fa-solid fa-bullseye text-neutral-300 mr-2"></i>Program Purpose & Function</h3>
+                    <p class="text-neutral-300 leading-relaxed text-sm md:text-base">
+                        <strong>Purpose:</strong> Drawing depth and perspective grids accurately can be highly intimidating for beginner artists. This program serves as an interactive handbook, simplifying artistic spatial techniques through step-by-step visual breakdowns and controls.
+                    </p>
+                    <p class="text-neutral-300 leading-relaxed text-sm md:text-base mt-4">
+                        <strong>Function:</strong> The application lets users step linearly through "one-point" or "two-point" perspective workflows. Drawing stages show up as dynamic canvas overlays, showing users exactly where to place vanishing points, horizons, and orthogonal guidelines.
+                    </p>
+                </div>
+                <div class="bg-neutral-900 rounded-2xl p-6 border border-white/5">
+                    <h3 class="text-xl font-bold text-white mb-3 font-mono">⚡ Interactive User Interface</h3>
+                    <ul class="space-y-3 text-sm text-neutral-300">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-neutral-400 mt-1"></i>
+                            <span><strong>Linear Indexing:</strong> An active state tracker manages current visual steps. This lets users go forward and back effortlessly.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-neutral-400 mt-1"></i>
+                            <span><strong>Procedural Graphics:</strong> Visual aids help isolate line construction for drawing realistic shapes.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Development Feedback Tracker -->
+    <section id="feedback" class="py-20 px-6 bg-neutral-950/50 border-t border-white/5">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <!-- Feedback Left Column -->
+                <div>
+                    <span class="text-xs font-mono text-white uppercase tracking-widest">Iterative Testing Process</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-1">Live Beta Feedback Log</h2>
+                    <p class="text-neutral-400 mt-4 text-sm md:text-base">
+                        Software development thrives on feedback and user testing. Add test comments, bugs discovered, or general suggestions to this in-memory log. This mimics the iterative bug logs required inside the final AP CSP portfolios!
+                    </p>
+
+                    <!-- Interactive Form -->
+                    <form id="feedback-form" onsubmit="addFeedback(event)" class="mt-8 space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-neutral-300 uppercase mb-2 font-mono">Tester Name</label>
+                            <input id="feedback-name" type="text" placeholder="e.g. Mrs. Davis (CSP Teacher)" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white text-sm animate-none" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-neutral-300 uppercase mb-2 font-mono">Project Evaluated</label>
+                            <select id="feedback-project" class="w-full bg-neutral-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white text-sm" required>
+                                <option value="Harry Potter Sorting Hat" class="bg-black text-white">Harry Potter Sorting Hat</option>
+                                <option value="Movie Decision Maker" class="bg-black text-white">Movie Decision Maker</option>
+                                <option value="Perspective Drawing Guide" class="bg-black text-white">Perspective Drawing Guide</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-neutral-300 uppercase mb-2 font-mono">Testing Observations / Feedback</label>
+                            <textarea id="feedback-text" rows="3" placeholder="Describe any bugs, design tweaks, or feature enhancements here..." class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white text-sm" required></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-white text-black text-sm font-semibold rounded-xl hover:bg-neutral-200 transition duration-300 shadow-md">
+                            Log Feedback Entry
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Feed Output Right Column -->
+                <div class="flex flex-col">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="text-xs font-mono text-neutral-400 uppercase tracking-wider">Logged Entries (<span id="entry-count">3</span>)</span>
+                        <button onclick="clearFeedback()" class="text-xs text-neutral-400 hover:text-white hover:underline">Clear Added Entries</button>
+                    </div>
+
+                    <!-- Entries Container -->
+                    <div id="feedback-entries" class="space-y-4 flex-1 max-h-[480px] overflow-y-auto pr-2">
+                        <!-- Seed feedback 1 -->
+                        <div class="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-white text-sm">Alex M. (Student Tester)</span>
+                                <span class="text-xs px-2.5 py-1 rounded-full bg-white/10 text-white font-mono">Sorting Hat</span>
+                            </div>
+                            <p class="text-xs text-neutral-400">"The quiz transitions really smoothly, but Hufflepuff is a bit too easy to get. Maybe adjust your comparison ranges inside your final scoring algorithm!"</p>
+                        </div>
+                        <!-- Seed feedback 2 -->
+                        <div class="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-white text-sm">Jordan T.</span>
+                                <span class="text-xs px-2.5 py-1 rounded-full bg-white/10 text-white font-mono">Movie Maker</span>
+                            </div>
+                            <p class="text-xs text-neutral-400">"Excellent search matching! Love how easily I got a film match in under three clicks. Added it to my watchlist immediately."</p>
+                        </div>
+                        <!-- Seed feedback 3 -->
+                        <div class="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-white text-sm">Mr. Henderson (Art Teacher)</span>
+                                <span class="text-xs px-2.5 py-1 rounded-full bg-white/10 text-white font-mono">Perspective</span>
+                            </div>
+                            <p class="text-xs text-neutral-400">"The diagrams make explaining one-point perspective so much simpler to trace. Exceptional instruction guide layout."</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-12 px-6 bg-black">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-white flex items-center justify-center font-bold text-sm text-black font-mono">
+                    AP
+                </div>
+                <span class="text-sm text-neutral-400 font-mono">AP CSP Portfolio Showcase</span>
+            </div>
+            <div class="text-xs text-neutral-500 text-center md:text-right">
+                <p>&copy; 2026 AP Computer Science Principles Student Portfolio.</p>
+                <p class="mt-1">Developed with high-fidelity visual UI frameworks and custom embedding.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Core Interactive Scripts -->
+    <script>
+        // App State Manager
+        const appsData = {
+            sorting: {
+                id: 'iframe-sorting',
+                btn: 'btn-sorting',
+                embedUrl: 'https://studio.code.org/projects/applab/3341d330-2f26-4b23-8d69-cc625dfc38ea/embed',
+                accentColor: 'glow-white'
+            },
+            movie: {
+                id: 'iframe-movie',
+                btn: 'btn-movie',
+                embedUrl: 'https://studio.code.org/projects/applab/165a8ef8-61b7-4c9b-aef3-74c882cfa883/embed',
+                accentColor: 'glow-white'
+            },
+            perspective: {
+                id: 'iframe-perspective',
+                btn: 'btn-perspective',
+                embedUrl: 'https://studio.code.org/projects/applab/1fe6fa7f-502a-4e85-b666-d8c9c3ef7194/embed',
+                accentColor: 'glow-white'
+            }
+        };
+
+        let currentActiveApp = 'sorting';
+
+        // Function to select and switch active Code.org simulators
+        function switchApp(appKey) {
+            currentActiveApp = appKey;
+            const loader = document.getElementById('iframe-loader');
+            const phone = document.getElementById('phone-container');
+            const extBtn = document.getElementById('btn-external');
+
+            // Show loader overlay
+            loader.classList.remove('opacity-0');
+            loader.classList.add('opacity-100');
+
+            // Reset selection borders
+            Object.keys(appsData).forEach(key => {
+                const btn = document.getElementById(appsData[key].btn);
+                const iframe = document.getElementById(appsData[key].id);
+                btn.classList.remove('border-white', 'bg-white/10');
+                btn.classList.add('border-white/10', 'bg-white/5');
+                iframe.classList.add('hidden');
+            });
+
+            // Set active button and iframe
+            const selectedApp = appsData[appKey];
+            const activeBtn = document.getElementById(selectedApp.btn);
+            const activeIframe = document.getElementById(selectedApp.id);
+
+            // Give selected button appropriate theme border
+            activeBtn.classList.remove('border-white/10', 'bg-white/5');
+            activeBtn.classList.add('border-white', 'bg-white/10');
+
+            // Set update external source button
+            extBtn.href = selectedApp.embedUrl.replace('/embed', '');
+
+            // Manage phone border glow class
+            phone.className = `relative bg-black p-4 rounded-[42px] border-4 border-neutral-800 shadow-2xl w-full max-w-[430px] transition-all duration-500 hover:border-neutral-700 ${selectedApp.accentColor}`;
+
+            // Lazy-load iframe source if not loaded yet
+            if (!activeIframe.src) {
+                activeIframe.src = activeIframe.getAttribute('data-src');
+            }
+
+            activeIframe.classList.remove('hidden');
+
+            // Simulating a minor load time for smooth interactive transitions
+            setTimeout(() => {
+                loader.classList.add('opacity-0');
+                loader.classList.remove('opacity-100');
+            }, 600);
+        }
+
+        // Action to reload the actively loaded iframe sandbox
+        function reloadActiveIframe() {
+            const activeIframe = document.getElementById(appsData[currentActiveApp].id);
+            if (activeIframe) {
+                const loader = document.getElementById('iframe-loader');
+                loader.classList.remove('opacity-0');
+                activeIframe.src = activeIframe.src; // forces reload
+                setTimeout(() => {
+                    loader.classList.add('opacity-0');
+                }, 600);
+            }
+        }
+
+        // AP Written Explanations Tab Manager
+        function showWriteup(writeupKey) {
+            const keys = ['sorting', 'movie', 'perspective'];
+            keys.forEach(key => {
+                const tab = document.getElementById(`tab-writeup-${key}`);
+                const panel = document.getElementById(`writeup-${key}`);
+                
+                if (key === writeupKey) {
+                    tab.classList.add('text-white', 'border-white');
+                    tab.classList.remove('text-neutral-400', 'border-transparent');
+                    panel.classList.remove('hidden');
+                } else {
+                    tab.classList.remove('text-white', 'border-white');
+                    tab.classList.add('text-neutral-400', 'border-transparent');
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        // Live Dynamic Feedback Log State Controller
+        let localEntries = [
+            { name: "Alex M. (Student Tester)", project: "Harry Potter Sorting Hat", text: "The quiz transitions really smoothly, but Hufflepuff is a bit too easy to get. Maybe adjust your comparison ranges inside your final scoring algorithm!" },
+            { name: "Jordan T.", project: "Movie Decision Maker", text: "Excellent search matching! Love how easily I got a film match in under three clicks. Added it to my watchlist immediately." },
+            { name: "Mr. Henderson (Art Teacher)", project: "Perspective Drawing Guide", text: "The diagrams make explaining one-point perspective so much simpler to trace. Exceptional instruction guide layout." }
+        ];
+
+        function renderFeedback() {
+            const container = document.getElementById('feedback-entries');
+            const countLabel = document.getElementById('entry-count');
+            container.innerHTML = '';
+            countLabel.textContent = localEntries.length;
+
+            localEntries.forEach(item => {
+                container.innerHTML += `
+                    <div class="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-2 animate-fade-in">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-white text-sm">${escapeHtml(item.name)}</span>
+                            <span class="text-xs px-2.5 py-1 rounded-full bg-white/10 text-white font-mono">${escapeHtml(item.project.replace(' Drawing Guide', '').replace(' Hat', ''))}</span>
+                        </div>
+                        <p class="text-xs text-neutral-400">"${escapeHtml(item.text)}"</p>
+                    </div>
+                `;
+            });
+        }
+
+        function addFeedback(event) {
+            event.preventDefault();
+            const nameVal = document.getElementById('feedback-name').value;
+            const projVal = document.getElementById('feedback-project').value;
+            const textVal = document.getElementById('feedback-text').value;
+
+            localEntries.unshift({
+                name: nameVal,
+                project: projVal,
+                text: textVal
+            });
+
+            renderFeedback();
+            
+            // Reset fields
+            document.getElementById('feedback-name').value = '';
+            document.getElementById('feedback-text').value = '';
+        }
+
+        function clearFeedback() {
+            localEntries = [];
+            renderFeedback();
+        }
+
+        // Simple helper to prevent HTML injection inside logged browser memory
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        // Initialize App on Window Load
+        window.onload = function() {
+            // Trigger load sequence of initial sorting hat app simulation
+            switchApp('sorting');
+        };
+    </script>
+</body>
+</html>
